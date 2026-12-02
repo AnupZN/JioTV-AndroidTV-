@@ -1,0 +1,30 @@
+name: jtv-debian
+
+services:
+  jtv-server:
+    build: .
+    image: jiotv-server:debian-local
+    container_name: jtv-server
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
+    environment:
+      NODE_ENV: production
+      PORT: "29180"
+      HTTPS_PORT: "29181"
+      DATA_DIR: /app/data
+      SERVER_NAME: JTV Debian
+      TRUST_PROXY: "false"
+    ports:
+      - "${JTV_BIND_IP:-127.0.0.1}:29180:29180"
+      - "${JTV_BIND_IP:-127.0.0.1}:29181:29181"
+    volumes:
+      - jtv-data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  jtv-data:
